@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" rx="12" fill="#121620"/>
+  <text x="24" y="34" fill="#E2E8F0" font-family="Inter,sans-serif" font-weight="700" font-size="14">Chord Chart — Multi-Chord/Bar &amp; Minor Conversion</text>
+  <text x="24" y="54" fill="#38BDF8" font-family="Inter,sans-serif" font-size="11">1.463+ Standards Offline • Transposisi 12 Kunci • Custom Bar-Range Loop</text>
+  <!-- 4x2 Grid with split bars -->
+  <rect x="24" y="74" width="138" height="68" rx="8" fill="#2A3447" stroke="#FACC15" stroke-width="2"/>
+  <text x="36" y="94" fill="#38BDF8" font-family="monospace" font-size="10">[Dm (2b) --</text>
+  <text x="36" y="124" fill="#FFFFFF" font-family="Inter,sans-serif" font-weight="700" font-size="19">Dm7</text>
+
+  <rect x="174" y="74" width="138" height="68" rx="8" fill="#1B2130" stroke="#2E384D"/>
+  <text x="186" y="94" fill="#38BDF8" font-family="monospace" font-size="10">-- Dm]</text>
+  <text x="186" y="124" fill="#E2E8F0" font-family="Inter,sans-serif" font-weight="700" font-size="19">G7</text>
+
+  <rect x="324" y="74" width="138" height="68" rx="8" fill="#1B2130" stroke="#2E384D"/>
+  <text x="336" y="94" fill="#38BDF8" font-family="monospace" font-size="10">[Am]</text>
+  <text x="336" y="124" fill="#E2E8F0" font-family="Inter,sans-serif" font-weight="700" font-size="19">Cmaj7</text>
+
+  <rect x="474" y="74" width="142" height="68" rx="8" fill="#1A3244" stroke="#38BDF8"/>
+  <text x="486" y="94" fill="#38BDF8" font-family="monospace" font-size="10">[Split-Bar 2 Chords]</text>
+  <text x="486" y="124" fill="#FACC15" font-family="Inter,sans-serif" font-weight="700" font-size="16">Gm7</text>
+  <text x="550" y="124" fill="#E2E8F0" font-family="Inter,sans-serif" font-weight="700" font-size="16">C7</text>
+
+  <rect x="24" y="156" width="138" height="68" rx="8" fill="#1A3244" stroke="#38BDF8"/>
+  <text x="36" y="176" fill="#38BDF8" font-family="monospace" font-size="10">[Split-Bar 2 Chords]</text>
+  <text x="36" y="206" fill="#E2E8F0" font-family="Inter,sans-serif" font-weight="700" font-size="16">Fm7</text>
+  <text x="96" y="206" fill="#E2E8F0" font-family="Inter,sans-serif" font-weight="700" font-size="16">Bb7</text>
+
+  <rect x="174" y="156" width="138" height="68" rx="8" fill="#1B2130" stroke="#2E384D"/>
+  <text x="186" y="176" fill="#38BDF8" font-family="monospace" font-size="10">[Cm]</text>
+  <text x="186" y="206" fill="#E2E8F0" font-family="Inter,sans-serif" font-weight="700" font-size="19">Ebmaj7</text>
+
+  <rect x="324" y="156" width="138" height="68" rx="8" fill="#1B2130" stroke="#2E384D"/>
+  <text x="336" y="176" fill="#38BDF8" font-family="monospace" font-size="10">[Cm(mel)]</text>
+  <text x="336" y="206" fill="#E2E8F0" font-family="Inter,sans-serif" font-weight="700" font-size="18">Am7b5</text>
+
+  <rect x="474" y="156" width="142" height="68" rx="8" fill="#1B2130" stroke="#2E384D"/>
+  <text x="486" y="176" fill="#38BDF8" font-family="monospace" font-size="10">[Ebm(mel)]</text>
+  <text x="486" y="206" fill="#E2E8F0" font-family="Inter,sans-serif" font-weight="700" font-size="18">D7alt</text>
+
+  <!-- Live Scale Bar -->
+  <rect x="24" y="248" width="592" height="86" rx="10" fill="#171C28" stroke="#2B3548"/>
+  <text x="42" y="276" fill="#4ADE80" font-family="Inter,sans-serif" font-weight="700" font-size="13">Auto Live Chord-Scale (Anti-Clash Theory Filter)</text>
+  <text x="42" y="302" fill="#94A3B8" font-family="Inter,sans-serif" font-size="12">Dom7: Mixolydian • Bebop Mixolydian • Lydian Dominant • Altered • Half-Whole Dim</text>
+  <text x="42" y="320" fill="#94A3B8" font-family="Inter,sans-serif" font-size="12">Maj7: Ionian • Lydian   |   Min7: Dorian • Bebop Minor   |   Dim7: Whole-Half Dim</text>
+</svg>

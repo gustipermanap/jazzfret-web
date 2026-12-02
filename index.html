@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JazzFret — Jazz Guitar & Bass Practice Studio</title>
+  <link rel="icon" href="images/icon.png" type="image/png" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --cyan: #0284c7;
+      --gold: #d97706;
+      --green: #059669;
+      --radius: 16px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: light; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 36%, #ffffff 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.05em; font-size: 1.1rem; color: var(--text); }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 24px; align-items: center; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px; border-radius: 10px; font-weight: 600; font-size: 0.94rem;
+      border: 1px solid transparent; cursor: pointer; transition: 0.2s ease;
+    }
+    .btn-primary { background: #0f172a; color: #ffffff; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16); }
+    .btn-primary:hover { background: #1e293b; transform: translateY(-1px); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: #94a3b8; background: var(--surface-2); }
+
+    /* Hero */
+    .hero { padding: 72px 0 52px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800; line-height: 1.12; letter-spacing: -0.025em;
+      max-width: 820px; margin: 0 auto 18px; color: var(--text);
+    }
+    .grad { background: linear-gradient(90deg, #0284c7, #2563eb); -webkit-background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 660px; margin: 0 auto 30px; }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
+    .hero-shot {
+      border-radius: 18px; overflow: hidden; border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg); background: #0f172a;
+      cursor: zoom-in;
+    }
+    .hero-shot img { width: 100%; display: block; }
+
+    /* Stats */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px; margin: 36px 0 64px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; text-align: center; box-shadow: var(--shadow-sm);
+    }
+    .stat strong { display: block; font-size: 1.7rem; color: var(--cyan); }
+    .stat span { color: var(--muted); font-size: 0.9rem; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .sec-head { text-align: center; margin-bottom: 40px; }
+    .sec-head h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin-bottom: 10px; letter-spacing: -0.02em; }
+    .sec-head p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    /* Feature Showcase alternating */
+    .showcase { display: grid; gap: 28px; }
+    .feature-row {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 28px; box-shadow: var(--shadow-sm);
+    }
+    .feature-row.rev { grid-template-columns: 1fr 1.1fr; }
+    .feature-row.rev .shot { order: 2; }
+    .shot {
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--border); cursor: zoom-in;
+      background: #0f172a; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+    .shot img { width: 100%; display: block; transition: transform 0.25s ease; }
+    .shot:hover img { transform: scale(1.02); }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--green); background: #ecfdf5;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .feature-row h3 { font-size: 1.38rem; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .feature-row p { color: var(--muted); margin-bottom: 14px; font-size: 0.96rem; }
+    .bullets { list-style: none; display: grid; gap: 7px; font-size: 0.92rem; color: #334155; }
+    .bullets li::before { content: "• "; color: var(--cyan); font-weight: 800; }
+    code { background: var(--surface-2); padding: 2px 6px; border-radius: 6px; font-size: 0.88em; color: #0f172a; }
+
+    /* Grid cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .card h4 { font-size: 1.06rem; margin-bottom: 8px; color: var(--text); }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Download */
+    .download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .dl-card {
+      display: flex; flex-direction: column; align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
+      text-align: center; box-shadow: var(--shadow-sm);
+    }
+    .dl-card h3 { margin-bottom: 8px; }
+    .dl-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; flex-grow: 1; }
+    .dl-card .btn { width: 100%; justify-content: center; margin-top: auto; }
+
+    /* Lightbox Dialog */
+    dialog {
+      margin: auto; max-width: 92vw; max-height: 90vh; padding: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px); }
+    dialog img { max-width: 88vw; max-height: 82vh; display: block; border-radius: 8px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0; text-align: center;
+      color: var(--muted); font-size: 0.9rem; margin-top: 40px; background: var(--surface);
+    }
+    @media (max-width: 860px) {
+      .feature-row, .feature-row.rev { grid-template-columns: 1fr; }
+      .feature-row.rev .shot { order: 0; }
+      .nav-links a:not(.btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="JazzFret Logo">
+          <rect width="40" height="40" rx="10" fill="#0F172A"/>
+          <line x1="8" y1="13" x2="32" y2="13" stroke="#64748B" stroke-width="1.5"/>
+          <line x1="8" y1="20" x2="32" y2="20" stroke="#64748B" stroke-width="1.5"/>
+          <line x1="8" y1="27" x2="32" y2="27" stroke="#64748B" stroke-width="1.5"/>
+          <line x1="15" y1="9" x2="15" y2="31" stroke="#334155" stroke-width="1.4"/>
+          <line x1="25" y1="9" x2="25" y2="31" stroke="#334155" stroke-width="1.4"/>
+          <circle cx="15" cy="13" r="3.4" fill="#38BDF8"/>
+          <circle cx="25" cy="20" r="3.4" fill="#FACC15"/>
+          <circle cx="20" cy="27" r="3.4" fill="#4ADE80"/>
+        </svg>
+        <span>JAZZFRET</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Fitur</a>
+        <a href="#more">Kemampuan</a>
+        <a href="#download" class="btn btn-primary">Download v0.1.0</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">Native Desktop Studio • Linux, Windows &amp; macOS</div>
+      <h1>Latihan Gitar &amp; Bass Jazz Lebih Presisi dengan <span class="grad">Minor Conversion &amp; Live Fretboard</span></h1>
+      <p>
+        Studio latihan jazz offline-first dengan 1.463+ Jazz Standards, sistem Minor Conversion otomatis,
+        Interactive Score &amp; Tab Editor, SoundFont akustik, dan dukungan Multi-Monitor native.
+      </p>
+      <div class="hero-actions">
+        <a href="#download" class="btn btn-primary">Download Sekarang</a>
+        <a href="#features" class="btn btn-ghost">Fitur</a>
+      </div>
+      <div class="hero-shot" onclick="openZoom('./images/hero_studio.svg')">
+        <img src="./images/hero_studio.svg" alt="JazzFret Full Studio Interface" loading="eager" />
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><strong>1.463+</strong><span>Jazz Standards Offline</span></div>
+      <div class="stat"><strong>8 Grooves</strong><span>Swing, Bossa, Waltz &amp; Duo</span></div>
+      <div class="stat"><strong>6 Voicings</strong><span>Shell, Rootless, Drop-2, Quartal</span></div>
+      <div class="stat"><strong>4 / 5 / 6</strong><span>Senar Gitar &amp; Bass + Custom Tuning</span></div>
+    </div>
+
+    <section id="features">
+      <div class="sec-head">
+        <h2>Fitur Utama JazzFret</h2>
+        <p>Klik tampilan mana saja untuk melihat detail resolusi penuh.</p>
+      </div>
+
+      <div class="showcase">
+        <article class="feature-row">
+          <div class="shot" onclick="openZoom('./images/chord_chart.svg')">
+            <img src="./images/chord_chart.svg" alt="Chord Chart & Standards Library" loading="eager" />
+          </div>
+          <div>
+            <span class="tag">Harmony &amp; Repertoire</span>
+            <h3>1.463+ Standards, Multi-Chord/Bar &amp; Minor Conversion</h3>
+            <p>
+              Katalog standar jazz lengkap yang berjalan 100% offline, transposisi instan ke 12 kunci,
+              serta analisis pengelompokan harmoni Minor Conversion otomatis di atas setiap bar.
+            </p>
+            <ul class="bullets">
+              <li>Mendukung 1, 2, 3, hingga 4 chord dalam 1 bar (<em>split-bar</em> &amp; <em>turnaround</em>).</li>
+              <li>Per-Bar Minor-Conversion Color Override &amp; Custom Bar-Range Loop.</li>
+              <li>Auto Live Chord-Scale terfilter ketat sesuai teori jazz (anti-clash).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature-row rev">
+          <div class="shot" onclick="openZoom('./images/score_composer.svg')">
+            <img src="./images/score_composer.svg" alt="Interactive Score & Tab Composer" loading="eager" />
+          </div>
+          <div>
+            <span class="tag">Notation &amp; Lick Engine</span>
+            <h3>Notasi Balok + Tab &amp; Interactive Score Composer</h3>
+            <p>
+              Pelajari frase improvisasi jazz langsung pada notasi balok standar gitar (<code>8vb</code>) dan tab
+              yang bergerak sinkron dengan audio, atau susun lick buatanmu sendiri secara presisi.
+            </p>
+            <ul class="bullets">
+              <li>Durasi lengkap: <code>1/1</code> hingga <code>1/32</code>, Triplet <code>1/8T</code> &amp; <code>1/16T</code>, Dotted, Tie, &amp; Vector Rest.</li>
+              <li>Sloped Beams &amp; Fractional Beamlets sesuai standar engraving musik profesional.</li>
+              <li>Audio playback presisi + mode <strong>Trading 2s / 4s</strong> (Call &amp; Response).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="feature-row">
+          <div class="shot" onclick="openZoom('./images/multi_monitor.svg')">
+            <img src="./images/multi_monitor.svg" alt="Native Multi-Monitor OS Windows" loading="eager" />
+          </div>
+          <div>
+            <span class="tag">Pro Studio Workflow</span>
+            <h3>Native Multi-Monitor &amp; Live Comping Fretboard</h3>
+            <p>
+              Bekerja dengan dua monitor? Lepas <strong>Live Fretboard</strong> dan <strong>Staff Notation &amp; Tab</strong>
+              ke jendela OS terpisah (atau gabungkan keduanya di monitor ke-2), sementara monitor 1 fokus penuh ke Chord Chart.
+            </p>
+            <ul class="bullets">
+              <li>Mode <strong>Scale / Improv</strong> &amp; <strong>Live Comping Voicing</strong> langsung di fretboard.</li>
+              <li>Mendukung Gitar 6-Senar, Bass 4-Senar, Bass 5-Senar, dan Custom Tuning per senar.</li>
+              <li>Audio SoundFont (<code>.sf2</code>) otomatis + Jazz Count-In (<code>2, 4, 1, 2, 3, 4</code>).</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="more">
+      <div class="sec-head">
+        <h2>Alat Latihan Lengkap dalam Satu Aplikasi</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h4>Intimate Jazz Guitar Duo Comping</h4>
+          <p>Iringan gitar hollowbody hangat tanpa drum dengan kombinasi walking bass dan chord punctuation yang musikal.</p>
+        </div>
+        <div class="card">
+          <h4>Standalone Metronome &amp; Tuner</h4>
+          <p>Metronome mandiri (birama 2/4–7/4, Tap Tempo, mode Click-Only) dan Chromatic Guitar Tuner bawaan via mikrofon/audio interface.</p>
+        </div>
+        <div class="card">
+          <h4>Export MIDI (.mid) &amp; Practice Sheet (.md)</h4>
+          <p>Ekspor progresi chord &amp; voicing langsung ke file Standard MIDI untuk DAW favoritmu atau Practice Sheet Markdown siap cetak.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="sec-head">
+        <h2>Download JazzFret v0.1.0</h2>
+        <p>Tersedia native binary ringan untuk Linux, Windows, dan macOS.</p>
+      </div>
+      <div class="download-grid">
+        <div class="dl-card">
+          <h3>Linux (Ubuntu / Debian)</h3>
+          <p>Installer <code>.deb</code> (4.8 MB) + App Launcher Icon</p>
+          <a href="../dist/jazzfret_0.1.0_amd64.deb" class="btn btn-primary">Download .deb</a>
+        </div>
+        <div class="dl-card">
+          <h3>Windows (64-bit)</h3>
+          <p>Native executable <code>jazzfret-windows-x86_64.exe</code></p>
+          <a href="https://github.com/gustipermanap/jazzfret/actions" target="_blank" class="btn btn-ghost">Get .exe (Releases)</a>
+        </div>
+        <div class="dl-card">
+          <h3>macOS</h3>
+          <p>Universal bundle <code>JazzFret-macos.dmg</code></p>
+          <a href="https://github.com/gustipermanap/jazzfret/actions" target="_blank" class="btn btn-ghost">Get .dmg (Releases)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>JazzFret</strong> — Proprietary Software • Copyright &copy; 2026 <strong>Gusti Permana Putra</strong>. All Rights Reserved.
+    </div>
+  </footer>
+
+  <dialog id="zoomDialog" onclick="this.close()">
+    <img id="zoomImg" src="" alt="Preview" />
+  </dialog>
+  <script>
+    function openZoom(src) {
+      document.getElementById('zoomImg').src = src;
+      document.getElementById('zoomDialog').showModal();
+    }
+  </script>
+</body>
+</html>
