@@ -144,6 +144,31 @@
     .dl-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; flex-grow: 1; }
     .dl-card .btn { width: 100%; justify-content: center; margin-top: auto; }
 
+    /* Coming Soon & Donate */
+    .badge-soon {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      background: #fef3c7; color: #b45309; border: 1px solid #fde68a;
+      margin-bottom: 12px;
+    }
+    .coming-soon-card, .donate-card {
+      max-width: 680px; margin: 0 auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px; text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .coming-soon-card h3, .donate-card h3 { font-size: 1.32rem; margin-bottom: 10px; }
+    .coming-soon-card p, .donate-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; }
+    .bank-box {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 22px; text-align: left;
+    }
+    .bank-meta { font-size: 0.82rem; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.04em; }
+    .bank-num { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.04em; color: var(--text); margin: 2px 0; }
+    .bank-owner { font-size: 0.92rem; color: var(--muted); }
+
     /* Lightbox Dialog */
     dialog {
       margin: auto; max-width: 92vw; max-height: 90vh; padding: 10px;
@@ -184,15 +209,19 @@
       <nav class="nav-links">
         <a href="#features">Fitur</a>
         <a href="#more">Kemampuan</a>
-        <a href="./app/" class="btn btn-ghost">Web App</a>
-        <a href="#download" class="btn btn-primary">Download v0.1.0</a>
+        <a href="#download">Desktop (Coming Soon)</a>
+        <a href="#donate">Donate</a>
+        <a href="./app/" class="btn btn-primary">Buka Web App (Gratis)</a>
+        <!-- Disembunyikan sementara (jangan dihapus untuk rilis nanti) -->
+        <a href="#download" class="btn btn-primary" style="display: none;" hidden aria-hidden="true">Download v0.1.0</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="pill">Native Desktop Studio • Linux, Windows &amp; macOS</div>
+      <div class="pill">100% Gratis di Browser • Desktop App Coming Soon</div>
+      <div class="pill" style="display: none;" hidden aria-hidden="true">Native Desktop Studio • Linux, Windows &amp; macOS</div>
       <h1>Latihan Gitar &amp; Bass Jazz Lebih Presisi dengan <span class="grad">Minor Conversion &amp; Live Fretboard</span></h1>
       <p>
         Studio latihan jazz offline-first dengan 1.463+ Jazz Standards, sistem Minor Conversion otomatis,
@@ -200,7 +229,10 @@
       </p>
       <div class="hero-actions">
         <a href="./app/" class="btn btn-primary">Buka Web App (Gratis)</a>
-        <a href="#download" class="btn btn-ghost">Download Desktop</a>
+        <a href="#download" class="btn btn-ghost">Desktop App — Coming Soon</a>
+        <a href="#donate" class="btn btn-ghost">Donate</a>
+        <!-- Disembunyikan sementara -->
+        <a href="#download" class="btn btn-ghost" style="display: none;" hidden aria-hidden="true">Download Desktop</a>
       </div>
       <div class="hero-shot" onclick="openZoom('./images/hero_studio.svg')">
         <img src="./images/hero_studio.svg" alt="JazzFret Full Studio Interface" loading="eager" />
@@ -302,10 +334,25 @@
 
     <section id="download">
       <div class="sec-head">
+        <h2>Desktop App — Coming Soon</h2>
+        <p>Aplikasi desktop native untuk Linux, Windows, dan macOS akan segera hadir.</p>
+      </div>
+      <div class="coming-soon-card">
+        <span class="badge-soon">Coming Soon</span>
+        <h3>Versi Desktop Segera Hadir</h3>
+        <p>
+          Installer native Linux, Windows, dan macOS saat ini masih disiapkan.
+          Sementara menunggu rilis desktop, silakan gunakan <strong>JazzFret Web App</strong> secara penuh dan gratis langsung di browser Anda (tanpa masa percobaan).
+        </p>
+        <a href="./app/" class="btn btn-primary">Buka Web App (Gratis)</a>
+      </div>
+
+      <!-- Disembunyikan sementara (jangan dihapus — akan digunakan kembali saat download dibuka) -->
+      <div class="sec-head" style="display: none;" hidden aria-hidden="true">
         <h2>Download JazzFret v0.1.0</h2>
         <p>Tersedia native binary ringan untuk Linux, Windows, dan macOS.</p>
       </div>
-      <div class="download-grid">
+      <div class="download-grid" style="display: none;" hidden aria-hidden="true">
         <div class="dl-card">
           <h3>Linux (Ubuntu / Debian)</h3>
           <p>Installer <code>.deb</code> (5.2 MB) + App Launcher Icon</p>
@@ -320,6 +367,38 @@
           <h3>macOS</h3>
           <p>Native bundle <code>JazzFret-macos.dmg</code> (4.4 MB)</p>
           <a href="./downloads/JazzFret-macos.dmg" download class="btn btn-primary">Download .dmg</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="donate">
+      <div class="sec-head">
+        <h2>Dukung Pengembangan JazzFret</h2>
+        <p>JazzFret Web App sementara tersedia gratis tanpa batas waktu. Donasi sukarela sangat membantu pengembangan fitur berikutnya.</p>
+      </div>
+      <div class="donate-card">
+        <span class="badge-soon" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">Voluntary Support</span>
+        <h3>Transfer Bank</h3>
+        <p>Untuk sementara, dukungan donasi dapat dikirim langsung melalui rekening bank berikut:</p>
+        <div class="bank-box">
+          <div>
+            <div class="bank-meta">Bank Central Asia (BCA)</div>
+            <div class="bank-num" id="bcaNumber">4740537615</div>
+            <div class="bank-owner">a.n. <strong>Gusti Permana Putra</strong></div>
+          </div>
+          <button type="button" class="btn btn-primary" id="copyBankBtn" onclick="copyBankNumber()">Salin No. Rekening</button>
+        </div>
+
+        <!-- QRIS & Metode Pembayaran Lainnya disembunyikan sementara (jangan dihapus — untuk penggunaan nanti) -->
+        <div class="donate-alt-methods" style="display: none;" hidden aria-hidden="true">
+          <div class="dl-card" style="margin-top: 16px;">
+            <h3>QRIS (E-Wallet &amp; Mobile Banking)</h3>
+            <p>Scan QRIS untuk dukungan instan dari berbagai aplikasi pembayaran.</p>
+          </div>
+          <div class="dl-card" style="margin-top: 16px;">
+            <h3>Metode Lainnya</h3>
+            <p>Kartu Kredit / PayPal / Storefront dukungan internasional.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -338,6 +417,13 @@
     function openZoom(src) {
       document.getElementById('zoomImg').src = src;
       document.getElementById('zoomDialog').showModal();
+    }
+    function copyBankNumber() {
+      const num = document.getElementById('bcaNumber').textContent.trim();
+      const btn = document.getElementById('copyBankBtn');
+      navigator.clipboard?.writeText(num);
+      btn.textContent = 'Tersalin!';
+      setTimeout(() => { btn.textContent = 'Salin No. Rekening'; }, 2000);
     }
   </script>
 </body>
