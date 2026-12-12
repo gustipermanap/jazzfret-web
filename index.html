@@ -231,7 +231,7 @@
       </p>
       <div class="hero-actions">
         <a href="./app/" class="btn btn-primary">Buka Web App (Gratis)</a>
-        <a href="#download" class="btn btn-ghost">Lisensi Pro &amp; Desktop (Rp 300rb)</a>
+        <a href="#download" class="btn btn-ghost">Lisensi Pro &amp; Desktop</a>
         <a href="#donate" class="btn btn-ghost">Donate</a>
         <!-- Disembunyikan sementara -->
         <a href="#download" class="btn btn-ghost" style="display: none;" hidden aria-hidden="true">Download Desktop</a>
@@ -337,19 +337,19 @@
     <section id="download">
       <div class="sec-head">
         <h2>JazzFret Pro &amp; Aplikasi Desktop</h2>
-        <p>Gunakan Web App gratis tanpa batas waktu, atau aktifkan <strong>Lisensi Pro Lifetime (Rp 300.000)</strong> untuk membuka fitur latihan lanjutan, AI Jazz Coach, 1.464+ Standards, dan download Desktop App (Linux, Windows, macOS).</p>
+        <p>Gunakan Web App gratis tanpa batas waktu, atau aktifkan <strong>Lisensi Pro Lifetime</strong> untuk membuka fitur latihan lanjutan, AI Jazz Coach, 1.464+ Standards, dan download Desktop App (Linux, Windows, macOS).</p>
       </div>
       <div class="coming-soon-card" style="margin-bottom: 24px;">
-        <span class="badge-soon">Pro Lifetime • Rp 300.000 Sekali Bayar</span>
+        <span class="badge-soon">Pro Lifetime • 1x Aktivasi Selamanya</span>
         <h3>1 Lisensi • 1 Email • 1 Perangkat Aktif</h3>
         <p>
-          Pembelian lisensi Pro sekali bayar (<strong>Rp 300.000</strong>) membuka akses penuh <strong>Web Pro</strong> + installer native <strong>Linux, Windows, dan macOS</strong>.
-          Lisensi terikat ke 1 email dan dapat digunakan bergantian antar perangkat (cukup Logout dari perangkat aktif sebelum masuk di perangkat lain).
+          Aktivasi lisensi Pro membuka akses penuh <strong>Web Pro</strong> + installer native <strong>Linux, Windows, dan macOS</strong>.
+          Lisensi terikat ke 1 email dan mendukung pergantian perangkat otomatis (jika login di perangkat baru, sesi perangkat sebelumnya otomatis keluar).
         </p>
         <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
           <button type="button" onclick="openPayModal()" class="btn btn-wa">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-            Beli Lisensi Pro (Rp 300.000)
+            Dapatkan Lisensi Pro
           </button>
           <a href="./app/" class="btn btn-primary">Login &amp; Download di Web App</a>
         </div>
@@ -357,19 +357,19 @@
 
       <div class="download-grid">
         <div class="dl-card">
-          <span class="badge-soon" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">Pro License • Rp 300rb</span>
+          <span class="badge-soon" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">Pro License</span>
           <h3>Linux (Ubuntu / Debian)</h3>
           <p>Installer <code>.deb</code> + App Launcher Icon. Terbuka otomatis di Web App setelah aktivasi lisensi Pro.</p>
           <button type="button" onclick="openPayModal('Linux (.deb)')" class="btn btn-ghost">Dapatkan Lisensi &amp; Download</button>
         </div>
         <div class="dl-card">
-          <span class="badge-soon" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">Pro License • Rp 300rb</span>
+          <span class="badge-soon" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">Pro License</span>
           <h3>Windows (64-bit)</h3>
           <p>Native executable <code>Windows 64-bit</code>. Terbuka otomatis di Web App setelah aktivasi lisensi Pro.</p>
           <button type="button" onclick="openPayModal('Windows 64-bit')" class="btn btn-ghost">Dapatkan Lisensi &amp; Download</button>
         </div>
         <div class="dl-card">
-          <span class="badge-soon" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">Pro License • Rp 300rb</span>
+          <span class="badge-soon" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">Pro License</span>
           <h3>macOS</h3>
           <p>Native bundle <code>macOS (.dmg)</code>. Terbuka otomatis di Web App setelah aktivasi lisensi Pro.</p>
           <button type="button" onclick="openPayModal('macOS (.dmg)')" class="btn btn-ghost">Dapatkan Lisensi &amp; Download</button>
@@ -413,15 +413,21 @@
       </div>
       <div class="donate-card">
         <span class="badge-soon" style="background: #e0f2fe; color: #0369a1; border-color: #bae6fd;">Voluntary Support</span>
-        <h3>Transfer Bank</h3>
-        <p>Untuk sementara, dukungan donasi dapat dikirim langsung melalui rekening bank berikut:</p>
-        <div class="bank-box">
+        <h3>Dukungan Pengembang</h3>
+        <p>Untuk sementara, informasi rekening / metode dukungan dikirim secara privat melalui WhatsApp resmi:</p>
+        <div style="margin-top: 16px;">
+          <a href="https://wa.me/6282116040700?text=Halo%2C%20saya%20ingin%20mendukung%20pengembangan%20JazzFret.%20Mohon%20info%20rekening%20atau%20metode%20donasinya." target="_blank" rel="noopener" class="btn btn-wa">
+            Chat WhatsApp (0821-1604-0700)
+          </a>
+        </div>
+        <!-- Info rekening langsung disembunyikan dari halaman publik -->
+        <div class="bank-box" style="display: none;" hidden aria-hidden="true">
           <div>
-            <div class="bank-meta">Bank Central Asia (BCA)</div>
-            <div class="bank-num" id="bcaNumber">4740537615</div>
+            <div class="bank-meta">Transfer Bank</div>
+            <div class="bank-num" id="bcaNumber">Dikirim via WhatsApp</div>
             <div class="bank-owner">a.n. <strong>Gusti Permana Putra</strong></div>
           </div>
-          <button type="button" class="btn btn-primary" id="copyBankBtn" onclick="copyBankNumber()">Salin No. Rekening</button>
+          <button type="button" class="btn btn-primary" id="copyBankBtn" onclick="copyBankNumber()">Info WhatsApp</button>
         </div>
 
         <!-- QRIS & Metode Pembayaran Lainnya disembunyikan sementara (jangan dihapus — untuk penggunaan nanti) -->
@@ -453,23 +459,23 @@
       <span class="badge-soon" style="margin:0;">JazzFret Pro Lifetime</span>
       <button type="button" onclick="document.getElementById('payDialog').close()" class="btn btn-ghost" style="padding:4px 10px;">&times;</button>
     </div>
-    <h3 style="font-size:1.25rem; margin-bottom:6px;">Pembayaran Lisensi Pro — Rp 300.000</h3>
+    <h3 style="font-size:1.25rem; margin-bottom:6px;">Aktivasi Lisensi JazzFret Pro</h3>
     <p style="font-size:0.9rem; color:var(--muted); margin-bottom:14px;" id="payPlatformNote">
       Termasuk akses Web Pro penuh, semua metode latihan lanjutan, AI Jazz Coach, 1.464+ Standards, serta download Desktop (Linux, Windows, macOS).
     </p>
-    <div class="bank-box" style="margin-bottom:14px;">
+    <div class="bank-box" style="display: none;" hidden aria-hidden="true">
       <div>
-        <div class="bank-meta">Bank Central Asia (BCA)</div>
-        <div class="bank-num" id="payBcaNumber">4740537615</div>
-        <div class="bank-owner">a.n. <strong>Gusti Permana Putra</strong> • Nominal: <strong>Rp 300.000</strong></div>
+        <div class="bank-meta">Transfer Bank</div>
+        <div class="bank-num" id="payBcaNumber">Dikirim via WhatsApp</div>
+        <div class="bank-owner">a.n. <strong>Gusti Permana Putra</strong></div>
       </div>
-      <button type="button" class="btn btn-primary" id="copyPayBcaBtn" onclick="copyPayBca()">Salin</button>
+      <button type="button" class="btn btn-primary" id="copyPayBcaBtn" onclick="copyPayBca()">Info</button>
     </div>
     <p style="font-size:0.84rem; color:var(--muted); margin-bottom:16px;">
-      Setelah transfer, klik tombol konfirmasi di bawah untuk mengirim bukti pembayaran. Setelah diverifikasi, kode lisensi (1 Email • 1 Perangkat Aktif) akan dikirimkan dan Anda dapat langsung mengaktifkannya di dalam <a href="./app/" style="color:var(--cyan); text-decoration:underline;">JazzFret Web App</a>.
+      Klik tombol WhatsApp di bawah untuk mendapatkan info harga, nomor rekening pembayaran, dan kode aktivasi resmi. Setelah diverifikasi, masukkan kode lisensi (1 Email • 1 Perangkat Aktif) di dalam <a href="./app/" style="color:var(--cyan); text-decoration:underline;">JazzFret Web App</a>.
     </p>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-      <a id="payWaLink" href="https://wa.me/6282116040700?text=Halo%2C%20saya%20sudah%20transfer%20Rp%20300.000%20ke%20BCA%204740537615%20untuk%20lisensi%20JazzFret%20Pro." target="_blank" rel="noopener" class="btn btn-wa" style="flex:1; justify-content:center;">Konfirmasi via WhatsApp</a>
+      <a id="payWaLink" href="https://wa.me/6282116040700?text=Halo%2C%20saya%20ingin%20mendapatkan%20lisensi%20JazzFret%20Pro.%20Mohon%20info%20pembayarannya." target="_blank" rel="noopener" class="btn btn-wa" style="flex:1; justify-content:center;">Chat WhatsApp (0821-1604-0700)</a>
       <a href="./app/" class="btn btn-primary" style="justify-content:center;">Buka Web App</a>
     </div>
   </dialog>
@@ -482,22 +488,15 @@
       const note = document.getElementById('payPlatformNote');
       const wa = document.getElementById('payWaLink');
       const platText = platform ? ' (' + platform + ')' : '';
-      note.textContent = 'Pembelian Lisensi Pro Rp 300.000 membuka akses Web Pro penuh serta download installer Desktop (Linux, Windows, macOS)' + (platform ? ', termasuk ' + platform + '.' : '.');
-      wa.href = 'https://wa.me/6282116040700?text=' + encodeURIComponent('Halo, saya sudah transfer Rp 300.000 ke BCA 4740537615 untuk aktivasi JazzFret Pro' + platText + '. Email akun saya: ');
+      note.textContent = 'Lisensi JazzFret Pro membuka akses Web Pro penuh serta download installer Desktop (Linux, Windows, macOS)' + (platform ? ', termasuk ' + platform + '.' : '.');
+      wa.href = 'https://wa.me/6282116040700?text=' + encodeURIComponent('Halo, saya ingin aktivasi JazzFret Pro' + platText + '. Mohon info pembayaran & kode lisensinya. Email akun saya: ');
       document.getElementById('payDialog').showModal();
     }
     function copyPayBca() {
-      const btn = document.getElementById('copyPayBcaBtn');
-      navigator.clipboard?.writeText('4740537615');
-      btn.textContent = 'Tersalin!';
-      setTimeout(() => { btn.textContent = 'Salin'; }, 2000);
+      window.open('https://wa.me/6282116040700', '_blank', 'noopener');
     }
     function copyBankNumber() {
-      const num = document.getElementById('bcaNumber').textContent.trim();
-      const btn = document.getElementById('copyBankBtn');
-      navigator.clipboard?.writeText(num);
-      btn.textContent = 'Tersalin!';
-      setTimeout(() => { btn.textContent = 'Salin No. Rekening'; }, 2000);
+      window.open('https://wa.me/6282116040700', '_blank', 'noopener');
     }
   </script>
 </body>
